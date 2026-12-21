@@ -1,5 +1,47 @@
 #Classes are the base frameowrk for constructing objects
 
+#Here i'm importing abstractmethods to create frameworks for classes, its like frameworks^2 in a way.
+from abc import ABC,  abstractmethod
+
+
+#Here is an abstract class
+class Human(ABC):
+
+    @abstractmethod
+    #You gotta call the @ before you go ahead and create an abstract method
+    def speak(self):
+        pass
+
+    @abstractmethod
+    def sleep(self):
+        pass
+
+#Here is the abstract class in action, they must actually define those methods
+class Professors(Human):
+
+    def speak(self):
+        print(f"My Name is Alex")
+
+    def sleep(self):
+        print("Professor is sleeping.")
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+#This functions via inheritance
+class Buddy(Human):
+    pass
 class Sport:
     #Class Variables are variables that you can set equal to values in the class, and can just access through the class instead of the instance of class. 
 
@@ -27,7 +69,7 @@ class Sport:
 #here, you're basically reusing class code for different classes, this means that you can have a mega class, and have sub classes inherit attributes and constructors and functions. much like a Child(Parent)
 #Example:
 
-class friends():
+class Friends():
     def __init__(self, name, grade, unc):
         self.name = name 
         self.grade = grade 
@@ -44,8 +86,30 @@ class friends():
 
 #This is a Child class that will inherit from the parent class
 
-class roomates(friends):
+class roomates(Friends):
+    #***SUPER()*** USED HERE
+    #Here we can use Super to pull the __init__ method from friends, because they share these methods/attributes
+    #You can do the same with other functions
+    def __init__(self, name, grade, unc, dirtyassroomate):
+        #What super is doing here, is allowing me to actually write my child's init, while still inheriting from the parent's init
+        super().__init__(name, grade, unc)
+        self.dirtyassroomate = dirtyassroomate
+        if name == "alex" or name == "Alexander" or name == "Alex":
+            self.dirtyassroomate = True
+        
+
     def speak(self):
         print(f"My name is {self.name} and i'm a Roomate")
     #See how i'm accessing the name attribute, though i don't have that framework built in roomates()? That's becase it inherited it from the Original Friends one. 
+
+
+#Multiple Inheritance, this is where the children classes can inherit from more than one class.
+class Bedbuddy(Friends,roomates):
+    def talk(self):
+        print("Im a bed Bedbuddy")
+
+#Multi-Level Inheritance, is when a parent inherits from another parent(grand parent ahh)
+#So in our example, when a parent class, roomates() inherited from friends(that's multilevel)
+#usually the top most one has the initilization function
+# Thus, Friends is the grandparent
 
