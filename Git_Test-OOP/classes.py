@@ -113,3 +113,146 @@ class Bedbuddy(Friends,roomates):
 #usually the top most one has the initilization function
 # Thus, Friends is the grandparent
 
+#***POLYMORPHISM***
+#Polymorphism is when a class has multiple forms, and it can successfully take in 3 or more levels of data through that way.
+
+#Duck Typing Is Basically another way to acheive polymorphism using Inheritance
+#Object must have the minimum necesasry attributes/methods
+#When you don't really inherit on multiple levels, but you instead change the certain names and attributes of the method
+#To achieve the effect of them being the same. For instance if a child is missing the minumym attribute to be considered similiar to another class
+# or you can't really access it just renaming the functions will do the trick, that is duck typing
+
+#*Aggregation
+#This is where one object, has references or data concerning other independent objects
+
+class exchange:
+    def __init__(self, company):
+        self.company = company
+        self.stocks = []
+
+    def addstock(self,stock):
+        self.stocks.append(stock)
+
+class stock:
+    def __init__(self,stock):
+        self.stock = stock
+
+new_york_SEXange = exchange("New York Stock Exchange")
+exchange.addstock(stock("Nvidia"))
+#see how I am able to add nvidia object into the exchange object?
+
+#*Composition
+#Is where you create classes, but use them within a main class, not thorough inheritance, but you literally
+#create objects for those seperate classes in a main class, unlike us creating an object
+#outside of exchange, but rather within the init function of the main class
+#composition typically has a "onwns a" relationship as opposed to "has a"
+
+class Upperbody:
+    def __init__(self,name, reps, sets):
+        self.name = name
+        self.reps = reps
+        self.sets = sets
+
+class Lowerbody:
+    def __init__(self,name, reps, sets,skip):
+        self.name = name
+        self.reps = reps
+        self.sets = sets
+        self.skip = skip
+class WKsplit:
+    def __init__(self, day, time):
+        self.day = day
+        self.time = time
+        self.Upperbody = Upperbody("curls",5,2) #etc this is how its used
+        self.Lowerbody = Lowerbody("squats",5,3) #self.Lowerbody is an object which is now an attribute of this class
+
+#This below is a nested class meaning, that its dependent on two classes inside of eachother, and is better for grouping data . 
+
+
+class blockchain:
+    
+    def __init__(self,name,hashspeed):
+        self.name = name
+        self.hashspeed = hashspeed
+        self.coins = []
+    
+    def listcoins(self):
+        for val in self.coins:
+            print(val)
+    def add_coin(self,name, startingprice):
+        temp = coin(name, startingprice)
+        self.coins.append(temp)
+
+
+        class coin:
+            def __init__(self, name, startingp):
+                self.name = name
+                self.startingp = startingp
+        
+#***Static Method***  
+#A static method, is a regular method within that class, typically when you use functions, you have to refer to the instance of the class, but witht eh statci method you don't it automatically belongs to the class not the instance
+class ChristmasTree:
+    def __init__(self):
+        pass
+    @staticmethod  #You  need this keyword thing, or else it aint gonna work
+    def checktree(treetype):
+        if treetype != "fir":
+            return "You have a fake tree"
+
+#***Class Method***
+#Takes cls as the first parameter representing the class itself.
+#Typically this means that you're dealing with data shared across the class, not the instances.
+class Presents:
+
+    count = 0
+    def __init__(self,packageclr,size):
+        self.packageclr = packageclr
+        self.size = size
+        Presents.count += 1 #NOTe how I used the class name to access that class variable?
+
+    @classmethod
+    def numpresents(cls):
+        print(cls.count)
+
+#***Property Decorator***
+#This is when you use the @property (decorator) to alter the output
+#you can also use a setter decorator, by using the name of the function.setter to alter the instances' attribute
+#You can also delete attributes, by doing using the name of the function.deleter then have it delete the attribute
+# When you are dealing with attributes that you want to change within the class, 
+#Preface the attribute with the "_" this will basically make it so that you are making it "private" its good syntaxical practice
+class square:
+    def __init__(self,width, height):
+        self._width = width
+        self._height =height
+
+    @property
+    def width(self):
+        return(f"The Width is: {self._width}cm")
+
+    @property
+    def height(self):
+        return(f"The Height is: {self._height}cm")
+
+    #Setter method
+    #thsi makes it so that you can just access it by instance.width = xyz etc.
+    #so you can change stuff outside of just the constructor
+    @width.setter
+    def width(self,newwidth):
+        if newwidth > 0:
+            self._width = newwidth
+        else:
+            print("this must be bigger than 0")
+
+    #this is the same here, witht eh deleter method, thsi way you can control
+    #Stuff outside of the constructor
+    #here, you can basically delete the attribute by:
+    # del instance.width
+    @width.deleter
+    def wdelete(self):
+        del self._width
+        print("YOu deleted the damn width")
+    
+
+
+    
+        
