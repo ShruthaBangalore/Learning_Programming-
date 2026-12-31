@@ -7,6 +7,8 @@ appUpdate = {"Claude", "Codex"}
 games.add("Minecraft")
 
 myApps.update(appUpdate)
+allapps = myApps.union(appUpdate)
+
 print(games.difference(myApps))
 for x in myApps:
     print(x)
